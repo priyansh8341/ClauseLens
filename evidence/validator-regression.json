@@ -1,0 +1,36 @@
+{
+  "scope": "Hand-authored validator regression, not held-out model evaluation",
+  "cases": [
+    {
+      "case": "supported",
+      "expected_accept": true,
+      "actual_accept": true,
+      "passed": true
+    },
+    {
+      "case": "wrong-side",
+      "expected_accept": false,
+      "actual_accept": false,
+      "passed": true
+    },
+    {
+      "case": "fabricated-period",
+      "expected_accept": false,
+      "actual_accept": false,
+      "passed": true
+    },
+    {
+      "case": "unknown-change",
+      "expected_accept": false,
+      "actual_accept": false,
+      "passed": true
+    },
+    {
+      "case": "exact-before",
+      "expected_accept": true,
+      "actual_accept": true,
+      "passed": true
+    }
+  ],
+  "semantic_limit": "Incorrect interpretation with a valid quotation is accepted; human review is required."
+}

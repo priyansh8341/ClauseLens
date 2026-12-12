@@ -1,0 +1,68 @@
+{
+  "date": "2026-11-05",
+  "scope": "Three exploratory calls on synthetic sample documents; not a held-out accuracy benchmark. Retrieval context was improved after the first call.",
+  "runs": [
+    {
+      "question": "What changed about retention and approval?",
+      "status": "rejected",
+      "detail": {
+        "message": "No AI explanation accepted. Exact comparison remains available.",
+        "reason": "ValueError"
+      },
+      "latency": 54.062,
+      "model": "llama3.2:3b",
+      "raw": "{\n  \"findings\": [\n    {\n      \"change_id\": \"C002\",\n      \"side\": \"after\",\n      \"quote\": \"Purchases above AED 10,000 require finance approval.\",\n      \"explanation\": \"The threshold for finance approval was lowered from AED 20,000 to AED 10,000.\"\n    },\n    {\n      \"change_id\": \"C002\",\n      \"side\": \"after\",\n      \"quote\": \"New suppliers require approval from procurement and compliance leads.\",\n      \"explanation\": \"The approval process for new suppliers was expanded to include both procurement and compliance leads.\"\n    },\n    {\n      \"change_id\": \"C004\",\n      \"side\": \"after\",\n      \"quote\": \"Exceptions require a written reason and compliance approval.\",\n      \"explanation\": \"A written reason is now required for exceptions, in addition to compliance approval.\"\n    },\n    {\n      \"change_id\": \"C004\",\n      \"side\": \"after\",\n      \"quote\": \"Report suspected access issues within 24 hours.\",\n      \"explanation\": \"The time frame for reporting suspected access issues was shortened from 48 hours to 24 hours.\"\n    },\n    {\n      \"change_id\": \"C004\",\n      \"side\": \"before\",\n      \"quote\": \"Report suspected access issues within 48 hours.\",\n      \"explanation\": \"The original text stated that suspected access issues should be reported within 48 hours.\"\n    },\n    {\n      \"change_id\": \"C004\",\n      \"side\": \"before\",\n      \"quote\": \"Exceptions require a written reason and compliance approval.\",\n      \"explanation\": \"The original text stated that exceptions require a written reason and compliance approval.\"\n    }\n  ]\n}",
+      "selected": [
+        "C002",
+        "C004"
+      ]
+    },
+    {
+      "question": "retention",
+      "status": "no_findings",
+      "detail": {
+        "findings": []
+      },
+      "latency": 0.968,
+      "model": "llama3.2:3b",
+      "raw": "{\n  \"findings\": []\n}",
+      "selected": [
+        "C003"
+      ]
+    },
+    {
+      "question": "Explain how supplier identity document retention changed. Quote the revised retention sentence.",
+      "status": "citation_checked",
+      "detail": {
+        "findings": [
+          {
+            "change_id": "C003",
+            "side": "after",
+            "quote": "Supplier identity documents are retained for 30 days.",
+            "explanation": "The revised retention period for supplier identity documents is 30 days."
+          },
+          {
+            "change_id": "C001",
+            "side": "after",
+            "quote": "Version 1.1 - synthetic sample",
+            "explanation": "The version number of the synthetic sample has been updated to 1.1."
+          },
+          {
+            "change_id": "C002",
+            "side": "after",
+            "quote": "Purchases above AED 10,000 require finance approval.",
+            "explanation": "The purchase threshold for finance approval has been reduced to AED 10,000."
+          }
+        ]
+      },
+      "latency": 8.843,
+      "model": "llama3.2:3b",
+      "raw": "{\n  \"findings\": [\n    {\n      \"change_id\": \"C003\",\n      \"side\": \"after\",\n      \"quote\": \"Supplier identity documents are retained for 30 days.\",\n      \"explanation\": \"The revised retention period for supplier identity documents is 30 days.\"\n    },\n    {\n      \"change_id\": \"C001\",\n      \"side\": \"after\",\n      \"quote\": \"Version 1.1 - synthetic sample\",\n      \"explanation\": \"The version number of the synthetic sample has been updated to 1.1.\"\n    },\n    {\n      \"change_id\": \"C002\",\n      \"side\": \"after\",\n      \"quote\": \"Purchases above AED 10,000 require finance approval.\",\n      \"explanation\": \"The purchase threshold for finance approval has been reduced to AED 10,000.\"\n    }\n  ]\n}",
+      "selected": [
+        "C003",
+        "C001",
+        "C002"
+      ]
+    }
+  ]
+}
