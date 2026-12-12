@@ -30,20 +30,14 @@ FastAPI serves a plain JavaScript interface. difflib aligns lines; hashes identi
 - Single-user loopback prototype without authentication or encryption. Host/origin checks are additional local protections, not a production security architecture. Do not expose it publicly or use private documents in shared demos.
 - SQLite retains document contents and raw model outputs in `data/`; keep that directory out of Git. The configurable model endpoint receives selected text. Default is local Ollama.
 
-## Contribution and provenance
-
-Developed with AI assistance as a local portfolio prototype using FastAPI, Pydantic, SQLite, Python difflib and Ollama. The demo and recorded verification runs use sample documents.
-
-## Interview walkthrough
+## Try the sample review
 
 See [verification notes](evidence/VERIFICATION.md) and [live development runs](evidence/live-runs.json). No independent model-accuracy benchmark is claimed.
 
 ![Workspace](evidence/workspace.jpg)
 ![Citation-checked brief](evidence/cited-brief.jpg)
 
-1. Explain why exact diffs precede an LLM call.
-2. Show a retained snapshot and its version hashes.
-3. Ask about retention and inspect retrieved change IDs.
-4. Explain why quote validation cannot prove the explanation is true.
-5. Demonstrate malformed output/model failure without losing the comparison.
-6. Discuss next steps: evaluation with independently labelled cases, access control, document parsing and deployment.
+1. Select **Load sample**, then **Compare versions** to see the line-by-line changes.
+2. Open the saved comparison to inspect the source snapshots and their version hashes.
+3. With Ollama running, ask what changed about retention. Follow a cited change ID back to its before-and-after text.
+4. Export the comparison as JSON. The exact diff and export also work when the model is offline.
